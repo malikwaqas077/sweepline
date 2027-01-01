@@ -1,0 +1,8 @@
+data/
+.venv/
+__pycache__/
+.coverage
+.pytest_cache/
+.ruff_cache/
+e2e/node_modules/
+e2e/test-results/

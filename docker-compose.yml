@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: local }
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: pg_isready -U postgres, interval: 2s, retries: 30 }
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment: { SWEEPLINE_DATABASE: "postgresql://postgres:local@db/postgres" }
+    volumes: [files:/app/data]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pg: {}, files: {} }

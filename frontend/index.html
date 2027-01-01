@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SweepLine: from survey file to research release</title>
+<meta name="description" content="Load a round of a long-running study, check it against every earlier round, protect identities and make a documented release. Built on PostgreSQL and Python.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#study"><img src="icon.svg" alt="" width="28" height="28">SweepLine</a>
+  <nav aria-label="Sections" id="nav"></nav>
+</header>
+<main id="main" tabindex="-1"><p>Loading the study</p></main>
+<footer>
+  <p>Independent project by Waqas Ahmad. Not connected to any university or study.
+  Survey answers are a public extract of the US National Longitudinal Survey of Young Women. Names, birth dates and postcodes are invented.
+  <a href="https://github.com/malikwaqas077/sweepline">Code and method</a></p>
+  <p><label>Your name in the history <input id="who" maxlength="60" autocomplete="off"></label>
+  <button class="quiet small" id="again">Restart sample</button> <button class="quiet small" id="blank">Start empty</button></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="ask"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
