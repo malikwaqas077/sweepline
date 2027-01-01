@@ -33,7 +33,9 @@ def source():
     path = settings.data / "nlswork.dta"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(settings.source_url, timeout=60) as r:
+        # Stata Press refuses urllib's default client name, so this says what is asking.
+        request = urllib.request.Request(settings.source_url, headers={"User-Agent": "sweepline"})
+        with urllib.request.urlopen(request, timeout=60) as r:
             path.write_bytes(r.read())
     if hashlib.sha256(path.read_bytes()).hexdigest() != settings.source_sha256:
         path.unlink()
